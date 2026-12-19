@@ -1,21 +1,12 @@
-export default async function Student() {
-    const res = await fetch('https://jsonplaceholder.typicode.com/users');
-    const user = await res.json();
+import { addStudent } from "./action";
+
+export default function Student() {
     return(
-        <div>
-            <h1>Student Management System</h1>
-            {user.map((user: {
-                id: number;
-                name: string; 
-                email: string; 
-                username: string; 
-            }) => (
-                <div key={user.id}>
-                    <h2>{user.name}</h2>
-                    <p>Email: {user.email}</p>
-                    <p>Username: {user.username}</p>
-                </div>
-            ))}
-        </div>
+        <form action={addStudent}>
+            <input type="text" name="name" placeholder="Enter Name"/><br/>
+            <input type="text" name="email" placeholder="Enter email"/><br/>
+            <input type="text" name="course" placeholder="Enter course"/><br/>
+            <button type="submit">Add Student</button>
+        </form>
     )
 }
